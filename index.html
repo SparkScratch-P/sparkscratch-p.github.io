@@ -80,12 +80,16 @@
     .nav-links a:hover::after {
       width: 100%;
     }
+
+    .nav-links a.hire-btn {
+      color: inherit;
+    }
     /* ===== HERO SECTION ===== */
     .purple-line {
       position: absolute;
       left: 10vw;
-      top: 20vh; /* Shifted downwards */
-      height: 60vh; /* Shortened line length */
+      top: 20vh;
+      height: 60vh;
       width: 3px;
       background: linear-gradient(to bottom, #a259ff 0%, transparent 100%);
       z-index: 2;
@@ -94,15 +98,13 @@
     .purple-line .dot {
       position: absolute;
       top: -15px;
-      left: 50%; /* Center horizontally relative to the line */
-      transform: translateX(-50%); /* Adjust for centering */
+      left: 50%;
+      transform: translateX(-50%);
       width: 20px;
       height: 20px;
       background-color: #a259ff;
       border-radius: 100%;
     }
-
-
 
     .hero {
       display: flex;
@@ -115,7 +117,7 @@
     }
 
     .text-content {
-      flex: 0 0 35%; /* Adjusted to take 35% of the width */
+      flex: 0 0 35%;
       z-index: 2;
       animation: fadeIn 1.5s ease-out;
       overflow: visible;
@@ -123,7 +125,6 @@
     }
 
     .text-content h1 {
-
       font-family: 'Poppins', sans-serif;
       font-weight: 800;
       font-size: 4.5rem;
@@ -161,35 +162,36 @@
       background: #a259ff;
       color: #0d0b1f;
       box-shadow: 0 0 20px #a259ff90;
-        }
-        .model-container {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 55%;
-  height: 100vh;
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  opacity: 0;
-  transition: opacity 1s ease-in;
-}
+    }
 
-.model-container.model-visible {
-  opacity: 1;
-}
+    .model-container {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 55%;
+      height: 100vh;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      opacity: 0;
+      transition: opacity 1s ease-in;
+      overflow: hidden;
+    }
 
-.model-container model-viewer {
-  width: 100%;
-  height: 80vh;
-  background: transparent !important;
-  --poster-color: transparent;
-  transform: translateX(-50px);
-  transition: transform 1s ease;
-}
+    .model-container.model-visible {
+      opacity: 1;
+    }
 
+    .model-container model-viewer {
+      width: 100%;
+      height: 80vh;
+      background: transparent !important;
+      --poster-color: transparent;
+      transform: translateX(-50px);
+      transition: transform 1s ease;
+    }
 
-        @media screen and (max-width: 768px) {
+    @media screen and (max-width: 768px) {
       .hero {
         flex-direction: column;
         text-align: center;
@@ -197,13 +199,27 @@
 
       .model-container {
         margin-top: 2rem;
-        justify-content: flex-end; /* Center content on smaller screens */
+        width: 100%;
+        height: auto;
+        max-height: 45vh;
+        overflow: hidden;
+      }
+
+      .model-container model-viewer {
+        width: 100%;
+        height: 100%;
+        transform: none;
       }
 
       .nav-links {
         display: none;
       }
-        }
+
+      .text-content {
+        flex: 0 0 100%;
+        text-align: center;
+      }
+    }
 
     @keyframes fadeIn {
       0% {
@@ -215,87 +231,14 @@
         transform: translateY(0);
       }
     }
-  
-body {
-  background: transparent !important;
-  position: relative;
-  z-index: 0;
-}
-.hero, section, .work-experience, .cards-container {
-  background: transparent !important;
-  position: relative;
-  z-index: 1;
-}
 
-.project-cards {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2rem;
-  justify-content: center;
-}
-
-.project-card {
-  width: 280px;
-  background: linear-gradient(135deg, #1b1b2f, #151528);
-  border: 2px solid #a259ff;
-  border-radius: 20px;
-  padding: 1rem;
-  color: white;
-  transition: transform 0.3s, box-shadow 0.3s;
-  text-align: center;
-  box-shadow: 0 10px 30px rgba(162, 89, 255, 0.2);
-  transform-style: preserve-3d;
-}
-
-.project-card:hover {
-  transform: scale(1.05) rotateX(3deg) rotateY(3deg);
-  box-shadow: 0 20px 40px rgba(162, 89, 255, 0.4);
-}
-
-.project-card img {
-  width: 100%;
-  height: auto;
-  border-radius: 12px;
-  margin-bottom: 1rem;
-}
-
-.project-card h3 {
-  font-family: 'Orbitron', sans-serif;
-  font-size: 1.3rem;
-  color: #a259ff;
-}
-
-.project-card p {
-  font-size: 0.95rem;
-  color: #ccc;
-  margin-top: 0.5rem;
-}
-
-.hire-btn {
-  background-color: #a259ff;
-  color: #0d0b1f;
-  padding: 0.5rem 1.25rem;
-  border: none;
-  border-radius: 8px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: all 0.3s ease-in-out;
-  box-shadow: 0 0 0 transparent;
-}
-
-.hire-btn:hover {
-  color: white;
-  box-shadow: 0 0 15px 5px #a259ff80;
-  background-color: #8b40ff;
-}
-
-.nav-links a.hire-btn {
-  color: inherit;
-}
-
-
+    body {
+      background: transparent !important;
+      position: relative;
+      z-index: 0;
+    }
 </style>
-</link></head>
+</head>
 <body><div id="dynamic-bg" style="
         position: fixed;
         top: 0;
@@ -313,12 +256,7 @@ body {
 <div class="nav-links">
 <a href="https://github.com/SparkScratch-P?tab=repositories">Explore</a>
 <a href="https://www.linkedin.com/in/prodyumna-pal/">Connect</a>
-<a 
-  href="https://mail.google.com/mail/?view=cm&fs=1&to=prodyumna@example.com&su=Freelance%20Project&body=Hi%20Prodyumna%2C%20I'm%20interested%20in%20working%20with%20you!" 
-  target="_blank" 
->
-  Hire
-</a>
+<a href="mailto:prodyumna9d@gmail.com" target="_blank">Hire</a>
 </div>
 </nav>
 <!-- Hero Section -->
@@ -330,10 +268,11 @@ body {
 <div class="text-content">
 <h1 style="white-space: nowrap;">Hi, I'm <span style="color: #a259ff;">Prodyumna</span></h1>
 <p style="margin-top: 1rem; font-size: 1.5rem; color: #d0d0d0; max-width: none; font-family: 'Poppins', sans-serif; font-weight: 100; line-height: 1.4;">
-        I develop electronics, embedded software, and futuristic web applications.
+        I build Real World Systems, Mission-ready UAVs and Embedded Software for Advanced Autonomy and Control.
       </p>
-<button onclick="window.open('https://sparkscratch-p.github.io/assets/resume.pdf', '_blank')">Explore My Work</button>
+<button onclick="window.open('https://scholar.google.com/citations?user=Ucc4jVwAAAAJ', '_blank')">Explore My Work</button>
 
+</div>
 </div>
 <br/>
 <div class="model-container">
@@ -351,7 +290,6 @@ modelViewer.addEventListener('load', () => {
 });
 
   </script>
-</div>
 <!-- Overview Section -->
 <!-- Overview Section -->
 <section id="about" style="padding: 2vh 15vw; background: #070015; color: #fff;">
@@ -429,7 +367,7 @@ modelViewer.addEventListener('load', () => {
         max-width: 100%;
       }
     }
-  
+
 body {
   background: transparent !important;
   position: relative;
@@ -492,7 +430,9 @@ body {
 <span class="main-heading">Overview.</span>
 </h1>
 <p class="main-paragraph fade-in-paragraph">
-      Prodyumna Pal is a FOSS developer and electronic systems engineer specialising in web applications and IoT systems through his brand, SPARK Technosapiens. By age 18, he had led school leadership, published two research papers, and developed innovative tech projects. He builds full-stack apps using ScratchJS, C++, and modern web stacks, and is currently focused on real-time embedded systems and interfaces for autonomous vehicles. </p>
+      Hardware-to-software systems for aerospace, defence, and rail. Currently building dual-rotor UAVs and PX4 aerial manipulation platforms.<br/><br/>
+Expertise spans autonomous systems, robotics, AI on the edge, and control systems.
+</p>
 </div>
 </section>
 <style>
@@ -568,78 +508,12 @@ body {
   position: relative;
   z-index: 1;
 }
-
-.project-cards {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2rem;
-  justify-content: center;
-}
-
-.project-card {
-  width: 280px;
-  background: linear-gradient(135deg, #1b1b2f, #151528);
-  border: 2px solid #a259ff;
-  border-radius: 20px;
-  padding: 1rem;
-  color: white;
-  transition: transform 0.3s, box-shadow 0.3s;
-  text-align: center;
-  box-shadow: 0 10px 30px rgba(162, 89, 255, 0.2);
-  transform-style: preserve-3d;
-}
-
-.project-card:hover {
-  transform: scale(1.05) rotateX(3deg) rotateY(3deg);
-  box-shadow: 0 20px 40px rgba(162, 89, 255, 0.4);
-}
-
-.project-card img {
-  width: 100%;
-  height: auto;
-  border-radius: 12px;
-  margin-bottom: 1rem;
-}
-
-.project-card h3 {
-  font-family: 'Orbitron', sans-serif;
-  font-size: 1.3rem;
-  color: #a259ff;
-}
-
-.project-card p {
-  font-size: 0.95rem;
-  color: #ccc;
-  margin-top: 0.5rem;
-}
-
 </style>
-<body>
 <div class="cards-container">
-<div class="card-wrapper">
-<div class="card">
-<img alt="Frontend Icon" src="https://raw.githubusercontent.com/SparkScratch-P/3D-view/072de92d87f79c8bbef2361063ea59d17911e3c5/assets/gems/Electronics.svg">
-<h3>Embedded Systems</h3>
-</img></div>
-</div>
-<div class="card-wrapper">
-<div class="card">
-<img alt="Backend Icon" src="https://raw.githubusercontent.com/SparkScratch-P/3D-view/072de92d87f79c8bbef2361063ea59d17911e3c5/assets/gems/Software.svg"/>
-<h3>Software/Web Dev</h3>
-</div>
-</div>
-<div class="card-wrapper">
-<div class="card">
-<img alt="Fullstack Icon" src="https://raw.githubusercontent.com/SparkScratch-P/3D-view/072de92d87f79c8bbef2361063ea59d17911e3c5/assets/gems/AI.svg"/>
-<h3>AI &amp; Automation</h3>
-</div>
-</div>
-<div class="card-wrapper">
-<div class="card">
-<img alt="Fullstack Icon" src="https://raw.githubusercontent.com/SparkScratch-P/3D-view/072de92d87f79c8bbef2361063ea59d17911e3c5/assets/gems/AI.svg"/>
-<h3>PCB/UI/3D Design</h3>
-</div>
-</div>
+<div class="card-wrapper"><div class="card"><img alt="Frontend Icon" src="https://raw.githubusercontent.com/SparkScratch-P/3D-view/072de92d87f79c8bbef2361063ea59d17911e3c5/assets/gems/Electronics.svg"><h3>Unmanned Aerial Vehicles</h3></div></div>
+<div class="card-wrapper"><div class="card"><img alt="Backend Icon" src="https://raw.githubusercontent.com/SparkScratch-P/3D-view/072de92d87f79c8bbef2361063ea59d17911e3c5/assets/gems/Software.svg"/><h3>Embedded Systems &amp; Flight Control</h3></div></div>
+<div class="card-wrapper"><div class="card"><img alt="Fullstack Icon" src="https://raw.githubusercontent.com/SparkScratch-P/3D-view/072de92d87f79c8bbef2361063ea59d17911e3c5/assets/gems/AI.svg"/><h3>Edge AI &amp; Computer Vision</h3></div></div>
+<div class="card-wrapper"><div class="card"><img alt="Fullstack Icon" src="https://raw.githubusercontent.com/SparkScratch-P/3D-view/072de92d87f79c8bbef2361063ea59d17911e3c5/assets/gems/AI.svg"/><h3>Cyber-Physical Systems &amp; Telemetry</h3></div></div>
 </div>
 <script>
   // Apply 3D hover effect to every card individually with 10% zoom
@@ -650,15 +524,11 @@ body {
       const y = e.clientY - rect.top;
       const centerX = rect.width / 2;
       const centerY = rect.height / 2;
-
       const rotateX = ((y - centerY) / centerY) * -20;
       const rotateY = ((x - centerX) / centerX) * 20;
-
       card.style.transform = `perspective(1000px) scale(1.1) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-      card.style.boxShadow = `${-rotateY}px ${rotateX}px 30px rgba(0, 255, 255, 0.2), 
-                               ${rotateY}px ${-rotateX}px 30px rgba(192, 132, 252, 0.2)`;
+      card.style.boxShadow = `${-rotateY}px ${rotateX}px 30px rgba(0, 255, 255, 0.2), ${rotateY}px ${-rotateX}px 30px rgba(192, 132, 252, 0.2)`;
     });
-
     card.addEventListener("mouseleave", () => {
       card.style.transform = "perspective(1000px) scale(1) rotateX(0deg) rotateY(0deg)";
       card.style.boxShadow = "0 15px 25px rgba(0, 0, 0, 0.3)";
@@ -667,7 +537,6 @@ body {
 </script>
 <!--skills&experince-->
 <style>
-
   .container {
     width: 100%;
     max-width: 1200px;
@@ -897,7 +766,7 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: transparent; /* Changed to transparent */
+    background-color: transparent;
     overflow: hidden;
     z-index: 1;
   }
@@ -1204,18 +1073,16 @@ body {
 <div class="timeline-content">
 <div class="timeline-card">
 <div class="timeline-header">
-<h3 class="timeline-role">Software and Electronics Developer</h3>
-<span class="timeline-period">2021 - Present</span>
+<h3 class="timeline-role">Research Intern (Aerospace Robotics)</h3>
+<span class="timeline-period">May 2026 – Jul 2026</span>
 </div>
-<h4 class="timeline-company">SPARK</h4>
-<p class="timeline-description">My personal collaborative environment focused on innovative product development.
-                  Ideated new product concepts with R&amp;D, leveraging emerging technologies of IoT and Web development.
-                  </p>
+<h4 class="timeline-company">IIT Hyderabad | ASPIRE Lab</h4>
+<p class="timeline-description">Researched at ASPIRE Lab under Dean Prof. Dr. R. Prashant Kumar. Engineered a fully autonomous drone for aerial manipulation of dynamic objects based on NVIDIA Jetson and PX4, with custom ground control software.</p>
 <div class="timeline-skills">
-<span class="skill-tag">HTML/CSS/JS/PY</span>
-<span class="skill-tag">TurboWarp/JSON</span>
-<span class="skill-tag">Arduino IDE/C</span>
-<span class="skill-tag">AI/ML, GPT &amp; LLM</span>
+<span class="skill-tag">NVIDIA Jetson</span>
+<span class="skill-tag">PX4</span>
+<span class="skill-tag">Python</span>
+<span class="skill-tag">AI/ML</span>
 </div>
 </div>
 </div>
@@ -1225,38 +1092,15 @@ body {
 <div class="timeline-content">
 <div class="timeline-card">
 <div class="timeline-header">
-<h3 class="timeline-role">Associate Member: Mechatronics</h3>
-<span class="timeline-period">2025 - Present</span>
+<h3 class="timeline-role">Intern</h3>
+<span class="timeline-period">Jun 2025 – Jul 2025</span>
 </div>
-<h4 class="timeline-company">SAE India</h4>
-<p class="timeline-description">Developer in Mechatronics Domain of SAE India Collegiate Club of GSV.
-                  Designed UAVs, RC Cars and intelligent automotive projects.</p>
+<h4 class="timeline-company">Indian Railways (Banaras Locomotive Works)</h4>
+<p class="timeline-description">Studied the development of electric locomotives WAP7 and WAG9, including the Vehicle Control Unit and the KAVACH Train Protection System.</p>
 <div class="timeline-skills">
-<span class="skill-tag">SolidWorks</span>
 <span class="skill-tag">Embedded C</span>
-<span class="skill-tag">Raspberry Pi</span>
-<span class="skill-tag">Firebase</span>
-</div>
-</div>
-</div>
-</div>
-<div class="timeline-item">
-<div class="timeline-dot"></div>
-<div class="timeline-content">
-<div class="timeline-card">
-<div class="timeline-header">
-<h3 class="timeline-role">Editor-in-Charge </h3>
-<span class="timeline-period">2022 - 2023</span>
-</div>
-<h4 class="timeline-company">Team Graphics: DPS Joka</h4>
-<p class="timeline-description">Led a creative team focused on graphics and video production for events.
-                  Organised and Mentored a graphics and video-editing team for programs including Chrysalis 2022 for an audience of 5000, a 12
-                  hr video project, for professional-quality outputs, increasing positive feedback by 70%</p>
-<div class="timeline-skills">
-<span class="skill-tag">Adobe Premiere Pro</span>
-<span class="skill-tag">Filmora</span>
-<span class="skill-tag">Video Editing</span>
-<span class="skill-tag">Invideo AI</span>
+<span class="skill-tag">Railway Systems</span>
+<span class="skill-tag">Locomotive</span>
 </div>
 </div>
 </div>
@@ -1415,305 +1259,124 @@ body {
 </section>
 <!-- Script for tab switching functionality and animations -->
 <script>
-  // Create starry background
   function createStars() {
     const starryBg = document.querySelector('.starry-background');
     if (!starryBg) return;
-    
-    // Clear existing stars
     const existingStars = starryBg.querySelectorAll('.star:not(.star-glow)');
     existingStars.forEach(star => star.remove());
-    
-    // Create new stars
-    const maxStars = 100; 
+    const maxStars = 100;
     for (let i = 0; i < maxStars; i++) {
       const star = document.createElement('div');
       star.classList.add('star');
-      
-      // Random positioning
       const x = Math.random() * 100;
       const y = Math.random() * 100;
       const size = Math.random() * 2 + 1;
       const delay = Math.random() * 5;
       const duration = Math.random() * 3 + 2;
-      
-      star.style.left = `${x}%`;
-      star.style.top = `${y}%`;
-      star.style.width = `${size}px`;
-      star.style.height = `${size}px`;
-      star.style.animationDelay = `${delay}s`;
-      star.style.animationDuration = `${duration}s`;
-      
-      // More stars concentrated in the center
+      star.style.left = x + '%';
+      star.style.top = y + '%';
+      star.style.width = size + 'px';
+      star.style.height = size + 'px';
+      star.style.animationDelay = delay + 's';
+      star.style.animationDuration = duration + 's';
       const distance = Math.sqrt(Math.pow(x - 50, 2) + Math.pow(y - 50, 2));
       if (distance < 50 || Math.random() > 0.7) {
         starryBg.appendChild(star);
       }
     }
   }
-  
-  // Function to show tab content
   function showTab(tabName) {
-    // Hide all tab contents
     const tabContents = document.querySelectorAll('.tab-content');
-    tabContents.forEach(content => {
-      content.classList.remove('active');
-    });
-    
-    // Deactivate all tab buttons
+    tabContents.forEach(content => { content.classList.remove('active'); });
     const tabButtons = document.querySelectorAll('.tab-button');
-    tabButtons.forEach(button => {
-      button.classList.remove('active');
-    });
-    
-    // Activate selected tab
+    tabButtons.forEach(button => { button.classList.remove('active'); });
     document.getElementById(tabName).classList.add('active');
-    
-    // Add active class to clicked button
-    const activeButton = Array.from(tabButtons).find(button => 
-      button.textContent.toLowerCase().includes(tabName)
-    );
-    
-    if (activeButton) {
-      activeButton.classList.add('active');
-    }
-
-    // Handle specific tab animations
-    if (tabName === 'skills') {
-      createStars();
-      animateSkillsSection();
-    } else if (tabName === 'experience') {
-      animateExperienceSection();
-    }
+    const activeButton = Array.from(tabButtons).find(button => button.textContent.toLowerCase().includes(tabName));
+    if (activeButton) { activeButton.classList.add('active'); }
+    if (tabName === 'skills') { createStars(); animateSkillsSection(); }
+    else if (tabName === 'experience') { animateExperienceSection(); }
   }
-  
-  // Function to animate skill cards and categories
   function animateSkillsSection() {
-    // Animate category titles
     const categoryTitles = document.querySelectorAll('.category-title');
     categoryTitles.forEach((title, index) => {
-      setTimeout(() => {
-        title.classList.add('show');
-      }, index * 200);
+      setTimeout(() => { title.classList.add('show'); }, index * 200);
     });
-    
-    // Animate skill cards
     const skillCards = document.querySelectorAll('.skill-card');
     skillCards.forEach((card, index) => {
-      setTimeout(() => {
-        card.classList.add('show');
-      }, 300 + index * 100);
-      
-      // Animate progress bars
+      setTimeout(() => { card.classList.add('show'); }, 300 + index * 100);
       setTimeout(() => {
         const progressBar = card.querySelector('.skill-progress');
         if (progressBar) {
           const progressValue = progressBar.getAttribute('data-progress');
-          progressBar.style.width = `${progressValue}%`;
+          progressBar.style.width = progressValue + '%';
         }
       }, 800 + index * 100);
     });
   }
-  
-  // Function to animate experience items
   function animateExperienceSection() {
     const timelineItems = document.querySelectorAll('.timeline-item');
     timelineItems.forEach((item, index) => {
-      setTimeout(() => {
-        item.classList.add('show');
-      }, index * 200);
+      setTimeout(() => { item.classList.add('show'); }, index * 200);
     });
   }
-  
-  // Function to update skill icons
-  function updateSkillIcons() {
-    const skillIcons = document.querySelectorAll('.skill-icon img');
-    skillIcons.forEach(icon => {
-      const iconUrl = icon.getAttribute('data-icon-url');
-      if (iconUrl) {
-        icon.src = iconUrl;
-      }
-    });
-  }
-  
-  // Initialize
   document.addEventListener('DOMContentLoaded', () => {
-    // Create starry background initially (hidden)
     createStars();
-    
-    // Initialize appropriate animations based on active tab
     const activeTab = document.querySelector('.tab-content.active').id;
-    if (activeTab === 'skills') {
-      animateSkillsSection();
-    } else {
-      animateExperienceSection();
-    }
-    
-    // Allow icon URLs to be updated
-    updateSkillIcons();
-    
-    // Ensure skill progress bars have correct initial state
-    const progressBars = document.querySelectorAll('.skill-progress');
-    progressBars.forEach(bar => {
-      bar.style.width = '0';
-    });
+    if (activeTab === 'skills') { animateSkillsSection(); } else { animateExperienceSection(); }
+    document.querySelectorAll('.skill-progress').forEach(bar => { bar.style.width = '0'; });
   });
-  
-  // Function to easily change skill icon URLs
-  function changeSkillIcon(skillName, newIconUrl) {
-    const skillCards = document.querySelectorAll('.skill-card');
-    skillCards.forEach(card => {
-      const nameElement = card.querySelector('.skill-name');
-      if (nameElement && nameElement.textContent === skillName) {
-        const iconImg = card.querySelector('.skill-icon img');
-        if (iconImg) {
-          iconImg.src = newIconUrl;
-          iconImg.setAttribute('data-icon-url', newIconUrl);
-        }
-      }
-    });
-  }
-  
-  // Example: You can call this function to update icons
-  // changeSkillIcon('React', 'https://example.com/new-react-icon.svg');
 </script>
 <!-- Projects Section -->
-    <br/> <br/><br/> <br/>
+<br/>
+<br/><br/>
+<br/>
 <section id="projects" style="position: relative; padding: 5vh 10vw; z-index: 2;">
-<!-- Drone Image at Top Right -->
-<!-- Interactive Drone 3D Model -->
-<model-viewer alt="3D Drone Model" auto-rotate="" autoplay="" camera-controls="" disable-zoom="" environment-image="neutral" exposure="1.2" src="./assets/3D/bldc.glb" style="width: 450px; height: 880px; position: absolute; bottom: 10px; left: 10px; z-index: 10; transform: translateY(200px)">
-</model-viewer>
-<p style="      font-family: 'Inter', 'Segoe UI', 'Helvetica Neue', sans-serif;
-  font-size: 1.125rem;
-  font-weight: 500;
-  color: hsla(0, 3%, 72%, 0.619);
-  line-height: 1.6;
-  letter-spacing: 0.2px;
-  text-align: left;
-  margin-bottom: 0.5rem;">MY WORKS</p>
+<model-viewer alt="3D Drone Model" auto-rotate="" camera-controls="" disable-zoom="" environment-image="neutral" exposure="1.2" src="./assets/3D/bldc.glb" style="width: 450px; height: 880px; position: absolute; bottom: 10px; left: 10px; z-index: 10; transform: translateY(200px);"></model-viewer>
+<p style="font-family: 'Inter', 'Segoe UI', 'Helvetica Neue', sans-serif; font-size: 1.125rem; font-weight: 500; color: hsla(0, 3%, 72%, 0.619); line-height: 1.6; letter-spacing: 0.2px; text-align: left; margin-bottom: 0.5rem;">MY WORKS</p>
 <h2 style="font-family: 'Poppins', sans-serif; font-size: 4rem; color: #d0d0d0; margin-bottom: 2rem;">Projects.</h2>
 <div class="project-cards">
 <div class="project-card">
-<a class="github-icon" href="https://github.com/SparkScratch-P" target="_blank">
-<i class="fab fa-github fa-lg"></i>
-</a>
-<img alt="bicopter" src="https://github.com/SparkScratch-P/3D-view/blob/main/assets/proj/bicopter.jpg?raw=true"/>
-<h3>Autonomous Dual-Rotor Drone</h3>
-<p>Engineered a dual-rotor drone, mechanically and electronically robust, with DIY flight controller and Internet-based receiver.</p>
-<div class="tech-stack">
-<span>#Betaflight</span>
-<span>#ESP32</span>
-<span>#Firebase</span>
-</div>
+<img alt="Operation Clatsop" src="https://placehold.co/600x400/141421/a259ff?text=Operation+Clatsop+Dual-Rotor+UAV"/>
+<h3>Operation Clatsop : Indigenous Dual-Rotor UAV</h3>
+<p><strong>(AIRBUS CoE) · 11/2024 – Present</strong><br/>Built a dual-rotor drone for extended endurance and multi-axis flight stability using PID and Kalman filter. Tuned Betaflight for dual-rotor thrust vectoring.</p>
+<div class="tech-stack"><span>#PID</span><span>#Kalman Filter</span><span>#Betaflight</span><span>#Thrust Vectoring</span></div>
 </div>
 <div class="project-card">
-<a class="github-icon" href="https://github.com/SparkScratch-P/web-control-UEV" target="_blank">
-<i class="fab fa-github fa-lg"></i>
-</a>
-<img alt="Project 2" src="https://github.com/SparkScratch-P/3D-view/blob/main/assets/proj/C&TUI.jpg?raw=true"/>
-<h3>Control over Internet IoT Architecture</h3>
-<p>A software, paired with database and 4G systems that can facilitate Remote Control and Telemetry over the Internet irrespective of range.</p>
-<div class="tech-stack">
-<span>#Blynk</span>
-<span>#ESP32</span>
-<span>#Turbowarp</span>
-</div>
+<a class="github-icon" href="https://github.com/SparkScratch-P/autonomous-locomotive" target="_blank"><i class="fab fa-github fa-lg"></i></a>
+<img alt="Autonomous Locomotive" src="https://placehold.co/600x400/141421/a259ff?text=Autonomous+Locomotive+Control+System"/>
+<h3>Autonomous Locomotive Control System</h3>
+<p><strong>Indian Railways (Funded) · 09/2025 – 11/2025</strong><br/>Wired embedded systems for retrofit CBTC signalling and UTO driving (ETCS Level 3). Improved railway safety and efficiency using sensor data and algorithms. Built a Digital Twin for real-time performance evaluation. Patent Pending.</p>
+<div class="tech-stack"><span>#CBTC</span><span>#ETCS Level 3</span><span>#Digital Twin</span><span>#Patent Pending</span></div>
 </div>
 <div class="project-card">
-<a class="github-icon" href="https://github.com/SparkScratch-P/Electro_GPT" target="_blank">
-<i class="fab fa-github fa-lg"></i>
-</a>
-<img alt="Project 3" src="https://github.com/SparkScratch-P/3D-view/blob/main/assets/proj/elecgpt.jpg?raw=true"/>
-<h3>Electro GPT &amp; Deep Research AI</h3>
-<p>Developed two AI applications—one an electronics engineering expert using a dynamic LLM, and another for deep research through web crawling.</p>
-<div class="tech-stack">
-<span>#API</span>
-<span>#Full-Stack</span>
-<span>#LLM &amp; GPT</span>
-</div>
+<img alt="4G LTE Telemetry" src="https://placehold.co/600x400/141421/a259ff?text=4G+LTE+Drone+Telemetry+Module"/>
+<h3>4G LTE-Based Drone Telemetry Module</h3>
+<p><strong>09/2026</strong><br/>Built a plug-and-play MAVLink telemetry module for Pixhawk drones. Enabled mission upload, telemetry, and video over unlimited-range 4G. Works with QGroundControl and Mission Planner over UDP and Tailscale.</p>
+<div class="tech-stack"><span>#MAVLink</span><span>#Pixhawk</span><span>#4G LTE</span><span>#QGroundControl</span></div>
 </div>
 <div class="project-card">
-<a class="github-icon" href="https://github.com/SparkScratch-P/The-Quiz-Live" target="_blank">
-<i class="fab fa-github fa-lg"></i>
-</a>
-<img alt="Project 1" src="https://github.com/SparkScratch-P/3D-view/blob/main/assets/proj/quiz.jpg?raw=true"/>
-<h3>The Quiz Live</h3>
-<p>A live quizzing app that lets the audience answer from their own devices in real time, while questions are centrally broadcasted.</p>
-<div class="tech-stack">
-<span>#Turbowarp</span>
-<span>#Websocket</span>
-<span>#MIT App Inventor</span>
-</div>
+<a class="github-icon" href="https://github.com/SparkScratch-P/smart-traffic-signal" target="_blank"><i class="fab fa-github fa-lg"></i></a>
+<img alt="Vision Traffic Control" src="https://placehold.co/600x400/141421/a259ff?text=Vision-Guided+Adaptive+Traffic+Control"/>
+<h3>Vision-Guided Adaptive Traffic Control</h3>
+<p><strong>02/2025 – 03/2025</strong><br/>Built an AI traffic signal system using ML congestion data from Google Maps. Combined live camera feeds with predictive data. Set up emergency green corridors via mobile interface and cloud signal database.</p>
+<div class="tech-stack"><span>#Google Maps</span><span>#ML</span><span>#Predictive Congestion</span><span>#Green Corridor</span></div>
 </div>
 <div class="project-card">
-<a class="github-icon" href="https://github.com/SparkScratch-P/smart-traffic-junction" target="_blank">
-<i class="fab fa-github fa-lg"></i>
-</a>
-<img alt="Project 2" src="https://github.com/SparkScratch-P/3D-view/blob/main/assets/proj/aitraffic.jpg?raw=true"/>
-<h3>AI Traffic Signal Systems</h3>
-<p>A traffic control system using computer vision to read traffic crowds, with an app to trigger green corridors and access global signal data.</p>
-<div class="tech-stack">
-<span>#Embedded C</span>
-<span>#Turbowarp</span>
-<span>#Tensorflow</span>
+<a class="github-icon" href="https://github.com/SparkScratch-P/WeCo-OS" target="_blank"><i class="fab fa-github fa-lg"></i></a>
+<img alt="Robotic Arm" src="https://placehold.co/600x400/141421/a259ff?text=Teleoperative+Robotic+Arm"/>
+<h3>Teleoperative Robotic Arm</h3>
+<p><strong>07/2026</strong><br/>Built a 6-DoF robotic arm with LTE teleoperation. Wrote an industrial web app for real-time control with a 3D interface. Added macro replay and inverse kinematics.</p>
+<div class="tech-stack"><span>#6-DoF</span><span>#ROS</span><span>#LTE</span><span>#Inverse Kinematics</span></div>
 </div>
+<div class="project-card">
+<img alt="Hexacopter UAV" src="https://placehold.co/600x400/141421/a259ff?text=Hexacopter+UAV+Aerial+Manipulation"/>
+<h3>Hexacopter UAV for Aerial Manipulation</h3>
+<p><strong>05/2026 – 06/2026</strong><br/>Built a control system for tracking, locking, and gripping with full mission flight. Wired edge processing on Jetson Orin with a custom AI model. Open-sourced a PX4 mission planning SDK.</p>
+<div class="tech-stack"><span>#Hexacopter</span><span>#Jetson Orin</span><span>#PX4</span><span>#AI Model</span></div>
 </div>
 </div>
 </section>
-<script>
-document.addEventListener('mousemove', (e) => {
-  const bg = document.getElementById('dynamic-bg');
-  const x = (e.clientX / window.innerWidth - 1) * 2;  // Range: -1 to 1
-  const y = (e.clientY / window.innerHeight - 1) * 2;
-  const scale = 1.15;
-  const rotateX = y * 6;
-  const rotateY = x * -6;
 
-  bg.style.transform = `scale(${scale}) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-});
-
-document.addEventListener('mouseleave', () => {
-  const bg = document.getElementById('dynamic-bg');
-  bg.style.transform = 'scale(1.15) rotateX(0deg) rotateY(0deg)';
-});
-</script>
-
-
-<script id="zsiqchat" type="text/javascript">
-         var $zoho=$zoho || {};$zoho.salesiq = $zoho.salesiq || {widgetcode: "9f58ca48bd355f2bf98e970c690a6c2244ea6b827a33c8768de4a6a1f5dfe1b8", values:{},ready:function(){}};var d=document;s=d.createElement("script");s.type="text/javascript";s.id="zsiqscript";s.defer=true;s.src="https://salesiq.zoho.in/widget";t=d.getElementsByTagName("script")[0];t.parentNode.insertBefore(s,t);
-</script>
-
-<br></br>
-<br></br>
-<br></br>
-<section class="section" id="research">
-<div class="container">
-  <p style="      font-family: 'Inter', 'Segoe UI', 'Helvetica Neue', sans-serif;
-  font-size: 1.125rem;
-  font-weight: 500;
-  color: hsla(0, 3%, 72%, 0.619);
-  line-height: 1.6;
-  letter-spacing: 0.2px;
-  text-align: left;
-  margin-bottom: 0.5rem;">PUBLICATIONS</p>
-<h2 style="font-family: 'Poppins', sans-serif; font-size: 4rem; color: #d0d0d0; margin-bottom: 2rem;">Research Papers.</h2>
-<div class="research-cards">
-<div class="research-card">
-<h3 class="research-title" style="color: #a259ff;">Arduino Based Prolonged Suspicious Inactivity Monitoring of Old Aged People</h3>
-<p class="research-description">Published in International Journal of Scientific Research in Engineering and Management, January 2024<br/>
-        Vol 8, Issue 1.<br/>
-        A Monitoring System for Old Aged People Staying alone in Apartments.</p>
-</div>
-<div class="research-card">
-<h3 class="research-title" style="color: #a259ff;">Event Identification with Motion Detection</h3>
-<p class="research-description">Published in International Journal For Multidisciplinary Research, June 2024.<br/>
-       Vol 6, Issue 3.<br/>
-        Advanced input analysis system to draw conclusions from sensor fusion.</p>
-</div>
-</div>
-</div>
-</section>
 <style>
   .research-cards {
     display: flex;
@@ -1742,18 +1405,54 @@ document.addEventListener('mouseleave', () => {
     font-size: 1.25rem;
     margin-bottom: 0.5rem;
     font-weight: bold;
+    color: #a259ff;
   }
 
   .research-description {
     font-size: 0.95rem;
     line-height: 1.4;
+    color: #ccc;
+  }
+
+  .research-link {
+    color: #a259ff;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .research-link:hover {
+    text-decoration: underline;
   }
 </style>
 
+<!-- Research Papers -->
+<section class="section" id="research">
+<div class="container">
+  <p style="font-family: 'Inter', 'Segoe UI', 'Helvetica Neue', sans-serif; font-size: 1.125rem; font-weight: 500; color: hsla(0, 3%, 72%, 0.619); line-height: 1.6; letter-spacing: 0.2px; text-align: left; margin-bottom: 0.5rem;">PUBLICATIONS</p>
+  <h2 style="font-family: 'Poppins', sans-serif; font-size: 4rem; color: #d0d0d0; margin-bottom: 2rem;">Research Papers.</h2>
+  <div class="research-cards">
+    <div class="research-card">
+      <h3 class="research-title">Spatial-Temporal Convolution Network Based Aircraft Recognition and Radar Attribute Extraction from ISAR Imagery</h3>
+      <p class="research-description">Published in IEEE Space, Aerospace and Defence Conference (SPACE) 2026, 07/2026.<br/>Vol: SPACE 2026. First author, Gati Shakti Vishwavidyalaya.<br/><a class="research-link" href="https://doi.org/10.1109/space70111.2026.11741746" target="_blank">View DOI &rarr;</a></p>
+    </div>
+    <div class="research-card">
+      <h3 class="research-title">An Adaptive Active-Vision Framework for Pitch-Stabilized UAV Target Tracking</h3>
+      <p class="research-description">Published in IEEE Indian Council International Conference (INDICON) 2026, 12/2026.<br/>First author, Gati Shakti Vishwavidyalaya.<br/><span class="research-link">Not publicly available — no DOI yet</span></p>
+    </div>
+    <div class="research-card">
+      <h3 class="research-title">Event Identification with Motion Detection for Smart Systems</h3>
+      <p class="research-description">Published in International Journal for Multidisciplinary Research (IJFMR), 06/2024, Vol 6, Issue 3.<br/>First author, Gati Shakti Vishwavidyalaya.<br/><a class="research-link" href="https://doi.org/10.36948/ijfmr.2024.v06i03.22596" target="_blank">View DOI &rarr;</a></p>
+    </div>
+    <div class="research-card">
+      <h3 class="research-title">Arduino Based Prolonged Suspicious Inactivity Monitoring of Old Aged People</h3>
+      <p class="research-description">Published in International Journal of Scientific Research in Engineering and Management (IJSREM), 01/2024, Vol 8, Issue 1.<br/>First author, Gati Shakti Vishwavidyalaya.<br/><a class="research-link" href="https://doi.org/10.55041/IJSREM28379" target="_blank">View DOI &rarr;</a></p>
+    </div>
+  </div>
+</div>
+</section>
 
 <!-- Interactive Footer Text Section -->
 <style>
-
   #interactive-text {
     text-align: center;
     margin-top: 100px;
@@ -1770,17 +1469,15 @@ document.addEventListener('mouseleave', () => {
     transition: transform 0.2s ease, text-shadow 0.2s ease;
     cursor: pointer;
     color: #a66bff;
-    /* INTENSE BEVEL EFFECT (simulated using text-shadows) */
     text-shadow:
-      1px 1px 0 #210ef5,      /* highlight */
-      -1px -1px 0 #000,    /* shadow */
-      2px 2px 1px #000,    /* deeper shadow */
-      -2px -2px 1px #444,  /* upper dark highlight */
-      0 1px 3px rgba(0, 0, 0, 0.8); /* depth */
+      1px 1px 0 #210ef5,
+      -1px -1px 0 #000,
+      2px 2px 1px #000,
+      -2px -2px 1px #444,
+      0 1px 3px rgba(0, 0, 0, 0.8);
   }
 
   .letter:hover {
-    /* More glow & bevel on hover */
     text-shadow:
       0 0 10px #a66bff,
       0 0 20px #6507f2,
@@ -1791,7 +1488,9 @@ document.addEventListener('mouseleave', () => {
       0 2px 4px rgba(0, 0, 0, 0.9);
   }
 </style>
-<br></br><br></br><br></br>
+<br/>
+<br/>
+<br/>
 <section style="text-align: center;">
   <div id="interactive-text">
     <span class="letter">E</span><span class="letter">x</span><span class="letter">p</span><span class="letter">l</span><span class="letter">o</span><span class="letter">r</span><span class="letter">e</span><span class="letter">.</span><span class="letter"> </span>
@@ -1808,13 +1507,15 @@ document.addEventListener('mouseleave', () => {
       const y = e.clientY - rect.top - rect.height / 2;
       letter.style.transform = `rotateX(${y * -0.25}deg) rotateY(${x * 0.25}deg) scale(1.1)`;
     });
-
     letter.addEventListener('mouseleave', () => {
       letter.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
     });
   });
 </script>
-<br></br><br></br><br></br><br></br>
+<br/>
+<br/>
+<br/>
+<br/>
 <!-- Dark Footer Bar with Icons -->
 <footer style="background-color: #111; padding: 20px; text-align: center; margin-top: 40px;">
   <a href="https://github.com/SparkScratch-P" target="_blank" style="margin: 0 15px;">
@@ -1824,5 +1525,26 @@ document.addEventListener('mouseleave', () => {
   <a href="https://orcid.org/0009-0006-2270-3593" target="_blank" style="margin: 0 15px;">
     <img src="https://cdn.jsdelivr.net/npm/simple-icons@v5/icons/orcid.svg" alt="ORCID" style="width:32px; filter: invert(70%);"></a>
 </footer>
+
+<script id="zsiqchat" type="text/javascript">
+         var $zoho=$zoho || {};$zoho.salesiq = $zoho.salesiq || {widgetcode: "9f58ca48bd355f2bf98e970c690a6c2244ea6b827a33c8768de4a6a1f5dfe1b8", values:{},ready:function(){}};var d=document;s=d.createElement("script");s.type="text/javascript";s.id="zsiqscript";s.defer=true;s.src="https://salesiq.zoho.in/widget";t=d.getElementsByTagName("script")[0];t.parentNode.insertBefore(s,t);
+</script>
+
+<script>
+document.addEventListener('mousemove', (e) => {
+  const bg = document.getElementById('dynamic-bg');
+  const x = (e.clientX / window.innerWidth - 1) * 2;
+  const y = (e.clientY / window.innerHeight - 1) * 2;
+  const scale = 1.15;
+  const rotateX = y * 6;
+  const rotateY = x * -6;
+  bg.style.transform = `scale(${scale}) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+});
+
+document.addEventListener('mouseleave', () => {
+  const bg = document.getElementById('dynamic-bg');
+  bg.style.transform = 'scale(1.15) rotateX(0deg) rotateY(0deg)';
+});
+</script>
 
 </body></html>
